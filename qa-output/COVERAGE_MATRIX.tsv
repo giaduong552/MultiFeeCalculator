@@ -1,0 +1,24 @@
+Module	Source File	Function / Component	Line Range	V(G) (Predicate CFG)	Statements Covered	Branches Covered	Atomic Conditions Covered	Feasible Basis Paths Covered	Uncovered / Infeasible Notes	Mapped Test Case IDs
+cinema	sidepanel/modules/cinema/validation.js	validateSeat	18-29	4	6/6 (100%)	4/4 (100%)	6/6 (100%)	4/4 (100%)	None	TC-CINEMA-WB-01, TC-CINEMA-WB-02, TC-CINEMA-WB-03
+cinema	sidepanel/modules/cinema/validation.js	validateTicketQuantity	36-68	10	17/17 (100%)	14/14 (100%)	18/18 (100%)	10/10 (100%)	None (includes MAX_SAFE_INTEGER overflow branch L55-57)	TC-CINEMA-WB-04, TC-CINEMA-WB-05, TC-CINEMA-WB-06, TC-CINEMA-WB-07, TC-CINEMA-WB-08
+cinema	sidepanel/modules/cinema/discount.js	validateDiscountCode	19-87	12	20/21 (95.24%)	15/16 (93.75%)	20/22 (90.91%)	10/10 feasible (10/12 total)	Lines 80-86 fallback & !discountRule.max at L67 are infeasible with unmodified DISCOUNTS constants; detects BUG-CINEMA-03	TC-CINEMA-WB-09, TC-CINEMA-WB-10, TC-CINEMA-WB-11, TC-CINEMA-WB-12, TC-CINEMA-WB-13
+cinema	sidepanel/modules/cinema/calculator.js	calculateBaseTicketFee	19-21	2	1/1 (100%)	2/2 (100%)	2/2 (100%)	2/2 (100%)	Detects BUG-CINEMA-01 (seat_vip = 110000 vs 100000)	TC-CINEMA-WB-14, TC-CINEMA-WB-15
+cinema	sidepanel/modules/cinema/calculator.js	calculateImaxFee	30-32	2	1/1 (100%)	2/2 (100%)	2/2 (100%)	2/2 (100%)	Detects BUG-CINEMA-02 (fee_imax = 50000 vs 40000)	TC-CINEMA-WB-16
+cinema	sidepanel/modules/cinema/calculator.js	calculateComboFee	39-41	2	1/1 (100%)	2/2 (100%)	2/2 (100%)	2/2 (100%)	None	TC-CINEMA-WB-17
+cinema	sidepanel/modules/cinema/calculator.js	calculateStudentDiscount	50-53	3	2/2 (100%)	4/4 (100%)	4/4 (100%)	3/3 (100%)	None	TC-CINEMA-WB-17
+cinema	sidepanel/modules/cinema/calculator.js	calculateSubTotal	60-71	1	5/5 (100%)	0/0 (100%)	0/0 (100%)	1/1 (100%)	None	TC-CINEMA-WB-18
+cinema	sidepanel/modules/cinema/calculator.js	calculateBookingTotal	78-108	2	8/8 (100%)	2/2 (100%)	2/2 (100%)	2/2 (100%)	Detects BUG-CINEMA-01 & BUG-CINEMA-02 in integrated flow	TC-CINEMA-WB-19, TC-CINEMA-WB-20
+cinema	sidepanel/modules/cinema/cinema.js	CinemaUI (DOM Controller)	1-332	N/A (UI Layer)	Covered via E2E Side Panel UI	Covered via E2E Side Panel UI	N/A	N/A	Not exported via module.exports; exercised end-to-end in Chromium Extension Side Panel	TC-CINEMA-BB-01 .. TC-CINEMA-BB-20
+shipping	sidepanel/modules/shipping/validation.js	validateService	20-31	4	6/6 (100%)	4/4 (100%)	6/6 (100%)	4/4 (100%)	None	TC-SHIPPING-WB-01, TC-SHIPPING-WB-02
+shipping	sidepanel/modules/shipping/validation.js	validateZone	38-49	4	6/6 (100%)	4/4 (100%)	6/6 (100%)	4/4 (100%)	None	TC-SHIPPING-WB-03, TC-SHIPPING-WB-04
+shipping	sidepanel/modules/shipping/validation.js	validateWeight	56-85	9	16/16 (100%)	12/12 (100%)	16/16 (100%)	9/9 (100%)	None (includes !Number.isFinite overflow branch L72-74)	TC-SHIPPING-WB-05, TC-SHIPPING-WB-06, TC-SHIPPING-WB-07, TC-SHIPPING-WB-08
+shipping	sidepanel/modules/shipping/validation.js	validateDistance	92-141	9	16/16 (100%)	12/12 (100%)	16/16 (100%)	9/9 (100%)	None (includes !Number.isFinite overflow branch L113-119)	TC-SHIPPING-WB-09, TC-SHIPPING-WB-10, TC-SHIPPING-WB-11
+shipping	sidepanel/modules/shipping/calculator.js	calculateBaseFee	25-27	2	1/1 (100%)	2/2 (100%)	2/2 (100%)	2/2 (100%)	None	TC-SHIPPING-WB-12
+shipping	sidepanel/modules/shipping/calculator.js	calculateWeightFee	35-46	4	4/4 (100%)	2/2 (100%)	6/6 (100%)	4/4 (100%)	Detects BUG-SHIPPING-01 (EXTRA_WEIGHT_PER_KG = 7000 vs 5000)	TC-SHIPPING-WB-13, TC-SHIPPING-WB-14
+shipping	sidepanel/modules/shipping/calculator.js	calculateZoneFee	53-55	2	1/1 (100%)	2/2 (100%)	2/2 (100%)	2/2 (100%)	None	TC-SHIPPING-WB-12
+shipping	sidepanel/modules/shipping/calculator.js	calculateDistanceFee	62-73	4	4/4 (100%)	2/2 (100%)	6/6 (100%)	4/4 (100%)	None	TC-SHIPPING-WB-15
+shipping	sidepanel/modules/shipping/calculator.js	calculateDoorFee	80-82	2	1/1 (100%)	2/2 (100%)	2/2 (100%)	2/2 (100%)	None	TC-SHIPPING-WB-16
+shipping	sidepanel/modules/shipping/calculator.js	calculateCodFee	90-92	2	1/1 (100%)	2/2 (100%)	2/2 (100%)	2/2 (100%)	Detects BUG-SHIPPING-02 (COD_FLAT = 20000 vs 15000)	TC-SHIPPING-WB-17
+shipping	sidepanel/modules/shipping/calculator.js	calculateInsuranceFee	99-101	2	1/1 (100%)	2/2 (100%)	2/2 (100%)	2/2 (100%)	None	TC-SHIPPING-WB-16
+shipping	sidepanel/modules/shipping/calculator.js	calculateShippingTotal	108-182	5	20/20 (100%)	2/2 (100%)	8/8 (100%)	5/5 (100%)	Detects BUG-SHIPPING-01 & BUG-SHIPPING-02 in integrated flow	TC-SHIPPING-WB-18, TC-SHIPPING-WB-19, TC-SHIPPING-WB-20
+shipping	sidepanel/modules/shipping/shipping.js	ShippingUI (DOM Controller)	1-214	N/A (UI Layer)	Covered via E2E Side Panel UI	Covered via E2E Side Panel UI	N/A	N/A	Not exported via module.exports; exercised end-to-end in Chromium Extension Side Panel	TC-SHIPPING-BB-01 .. TC-SHIPPING-BB-20

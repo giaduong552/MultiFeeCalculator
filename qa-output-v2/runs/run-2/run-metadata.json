@@ -1,0 +1,13 @@
+﻿{
+    "run":  2,
+    "executedAt":  "2026-12-02T02:23:45.4749598+07:00",
+    "command":  "npx playwright test -c qa-output-v2/runs/playwright.run2.config.js tests/shipping.whitebox.spec.js tests/shipping.blackbox.spec.js tests/cinema.whitebox.spec.js tests/cinema.blackbox.spec.js",
+    "note":  "Fresh complete execution in reversed suite order (retries=0, workers=1)",
+    "fileOrder":  [
+                      "tests/shipping.whitebox.spec.js",
+                      "tests/shipping.blackbox.spec.js",
+                      "tests/cinema.whitebox.spec.js",
+                      "tests/cinema.blackbox.spec.js"
+                  ],
+    "exitCode":  1
+}

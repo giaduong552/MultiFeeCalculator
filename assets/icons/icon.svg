@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="mfc-bg-grad" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#9333ea" />
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#mfc-bg-grad)" />
+  <rect x="34" y="26" width="60" height="76" rx="10" stroke="#ffffff" stroke-width="6" />
+  <rect x="44" y="38" width="40" height="16" rx="4" fill="#ffffff" fill-opacity="0.95" />
+  <circle cx="48" cy="68" r="4" fill="#ffffff" />
+  <circle cx="64" cy="68" r="4" fill="#ffffff" />
+  <circle cx="80" cy="68" r="4" fill="#ffffff" />
+  <circle cx="48" cy="84" r="4" fill="#ffffff" />
+  <circle cx="64" cy="84" r="4" fill="#ffffff" />
+  <rect x="76" y="80" width="8" height="8" rx="2" fill="#ffffff" />
+</svg>

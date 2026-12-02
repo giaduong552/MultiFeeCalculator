@@ -1,0 +1,207 @@
+{
+  "config": {
+    "argv": [
+      "G:\\node.exe",
+      "G:\\Laptrinh.c\\Multi-Fee-Calculator\\Multi-Fee-Calculator\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "-c",
+      "qa-output-v2/runs/playwright.run2.config.js",
+      "--grep",
+      "TC-CINEMA-WB-15"
+    ],
+    "configFile": "G:\\Laptrinh.c\\Multi-Fee-Calculator\\Multi-Fee-Calculator\\qa-output-v2\\runs\\playwright.run2.config.js",
+    "rootDir": "G:/Laptrinh.c/Multi-Fee-Calculator/Multi-Fee-Calculator/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "G:/Laptrinh.c/Multi-Fee-Calculator/Multi-Fee-Calculator/qa-output-v2/runs/run-2/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "G:/Laptrinh.c/Multi-Fee-Calculator/Multi-Fee-Calculator/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "cinema.blackbox.spec.js",
+          "cinema.whitebox.spec.js",
+          "shipping.blackbox.spec.js",
+          "shipping.whitebox.spec.js"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "G:\\Laptrinh.c\\Multi-Fee-Calculator\\Multi-Fee-Calculator\\qa-output-v2\\runs\\run-2\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "G:\\Laptrinh.c\\Multi-Fee-Calculator\\Multi-Fee-Calculator\\tests",
+        "snapshotDir": "G:\\Laptrinh.c\\Multi-Fee-Calculator\\Multi-Fee-Calculator\\tests",
+        "testIgnore": [],
+        "testMatch": [
+          "cinema.blackbox.spec.js",
+          "cinema.whitebox.spec.js",
+          "shipping.blackbox.spec.js",
+          "shipping.whitebox.spec.js"
+        ],
+        "timeout": 30000,
+        "use": {
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "G:\\Laptrinh.c\\Multi-Fee-Calculator\\Multi-Fee-Calculator\\qa-output-v2\\runs\\run-2\\playwright-report",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "G:\\Laptrinh.c\\Multi-Fee-Calculator\\Multi-Fee-Calculator\\qa-output-v2\\runs\\run-2\\playwright-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "cinema.whitebox.spec.js",
+      "file": "cinema.whitebox.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "White-box Testing - Module Tính tiền vé xem phim (cinema)",
+          "file": "cinema.whitebox.spec.js",
+          "line": 20,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-CINEMA-WB-15: calculateBaseTicketFee (calculator.js:19-21) - kiểm tra đơn giá Ghế VIP đúng 100.000đ/vé [BUG-CINEMA-01]",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 12,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m300000\u001b[39m\nReceived: \u001b[31m330000\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m300000\u001b[39m\nReceived: \u001b[31m330000\u001b[39m\n    at G:\\Laptrinh.c\\Multi-Fee-Calculator\\Multi-Fee-Calculator\\tests\\cinema.whitebox.spec.js:191:51",
+                        "location": {
+                          "file": "G:\\Laptrinh.c\\Multi-Fee-Calculator\\Multi-Fee-Calculator\\tests\\cinema.whitebox.spec.js",
+                          "column": 51,
+                          "line": 191
+                        },
+                        "snippet": " \u001b[90m 189 |\u001b[39m   test(\u001b[32m\"TC-CINEMA-WB-15: calculateBaseTicketFee (calculator.js:19-21) - kiểm tra đơn giá Ghế VIP đúng 100.000đ/vé [BUG-CINEMA-01]\"\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 190 |\u001b[39m     \u001b[90m// Đặc tả nghiệp vụ: 100.000 × 3 = 300.000đ (constants.js dòng 9 đang đặt 110.000 -> 330.000đ)\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 191 |\u001b[39m     expect(calculateBaseTicketFee(\u001b[32m\"seat_vip\"\u001b[39m\u001b[33m,\u001b[39m \u001b[35m3\u001b[39m))\u001b[33m.\u001b[39mtoBe(\u001b[35m300000\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 192 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 193 |\u001b[39m\n \u001b[90m 194 |\u001b[39m   test(\u001b[32m\"TC-CINEMA-WB-16: calculateImaxFee (calculator.js:30-32) - phủ nhánh false và nhánh true đơn giá IMAX 40.000đ/vé [BUG-CINEMA-02]\"\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "G:\\Laptrinh.c\\Multi-Fee-Calculator\\Multi-Fee-Calculator\\tests\\cinema.whitebox.spec.js",
+                            "column": 51,
+                            "line": 191
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m300000\u001b[39m\nReceived: \u001b[31m330000\u001b[39m\n\n \u001b[90m 189 |\u001b[39m   test(\u001b[32m\"TC-CINEMA-WB-15: calculateBaseTicketFee (calculator.js:19-21) - kiểm tra đơn giá Ghế VIP đúng 100.000đ/vé [BUG-CINEMA-01]\"\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 190 |\u001b[39m     \u001b[90m// Đặc tả nghiệp vụ: 100.000 × 3 = 300.000đ (constants.js dòng 9 đang đặt 110.000 -> 330.000đ)\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 191 |\u001b[39m     expect(calculateBaseTicketFee(\u001b[32m\"seat_vip\"\u001b[39m\u001b[33m,\u001b[39m \u001b[35m3\u001b[39m))\u001b[33m.\u001b[39mtoBe(\u001b[35m300000\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 192 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 193 |\u001b[39m\n \u001b[90m 194 |\u001b[39m   test(\u001b[32m\"TC-CINEMA-WB-16: calculateImaxFee (calculator.js:30-32) - phủ nhánh false và nhánh true đơn giá IMAX 40.000đ/vé [BUG-CINEMA-02]\"\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n\u001b[2m    at G:\\Laptrinh.c\\Multi-Fee-Calculator\\Multi-Fee-Calculator\\tests\\cinema.whitebox.spec.js:191:51\u001b[22m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T05:09:19.594Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "G:\\Laptrinh.c\\Multi-Fee-Calculator\\Multi-Fee-Calculator\\qa-output-v2\\runs\\run-2\\test-results\\cinema.whitebox-White-box--87ce5--100-000đ-vé-BUG-CINEMA-01-\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "G:\\Laptrinh.c\\Multi-Fee-Calculator\\Multi-Fee-Calculator\\qa-output-v2\\runs\\run-2\\test-results\\cinema.whitebox-White-box--87ce5--100-000đ-vé-BUG-CINEMA-01-\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "G:\\Laptrinh.c\\Multi-Fee-Calculator\\Multi-Fee-Calculator\\tests\\cinema.whitebox.spec.js",
+                        "column": 51,
+                        "line": 191
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "5c399965048e76515f02-55a6f23f44486f29102c",
+              "file": "cinema.whitebox.spec.js",
+              "line": 189,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-02T05:09:19.109Z",
+    "duration": 602.4389999999999,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

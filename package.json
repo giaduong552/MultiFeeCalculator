@@ -1,0 +1,17 @@
+{
+  "name": "multi-fee-calculator-playwright",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright Black-box & White-box tests for Multi Fee Calculator (Rental & Parking)",
+  "scripts": {
+    "test": "playwright test",
+    "test:wb": "playwright test --grep WB",
+    "test:bb": "playwright test --grep BB",
+    "test:rental": "playwright test rental",
+    "test:parking": "playwright test parking",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0"
+  }
+}

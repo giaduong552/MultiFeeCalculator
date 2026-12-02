@@ -1,0 +1,205 @@
+{
+  "sidepanel/modules/cinema/constants.js": {
+    "executableLines": 43,
+    "coveredLines": 42,
+    "lineCoveragePct": 97.67,
+    "uncoveredLines": [
+      {
+        "line": 61,
+        "code": "})(typeof globalThis !== \"undefined\" ? globalThis : window);"
+      }
+    ],
+    "uncoveredBranches": []
+  },
+  "sidepanel/modules/cinema/validation.js": {
+    "executableLines": 40,
+    "coveredLines": 40,
+    "lineCoveragePct": 100,
+    "uncoveredLines": [],
+    "uncoveredBranches": [
+      {
+        "functionName": "(umd-wrapper)",
+        "lines": "4-4",
+        "snippet": "MFC |"
+      },
+      {
+        "functionName": "(umd-wrapper)",
+        "lines": "8-9",
+        "snippet": "e(\"./constants.js\")"
+      }
+    ]
+  },
+  "sidepanel/modules/cinema/discount.js": {
+    "executableLines": 62,
+    "coveredLines": 55,
+    "lineCoveragePct": 88.71,
+    "uncoveredLines": [
+      {
+        "line": 80,
+        "code": "return {"
+      },
+      {
+        "line": 81,
+        "code": "valid: false,"
+      },
+      {
+        "line": 82,
+        "code": "code: \"\","
+      },
+      {
+        "line": 83,
+        "code": "amount: 0,"
+      },
+      {
+        "line": 84,
+        "code": "message: MESSAGES.DISCOUNT_INVALID,"
+      },
+      {
+        "line": 96,
+        "code": "MFC.CinemaDiscount = CinemaDiscount;"
+      },
+      {
+        "line": 97,
+        "code": "})(typeof globalThis !== \"undefined\" ? globalThis : window);"
+      }
+    ],
+    "uncoveredBranches": [
+      {
+        "functionName": "(umd-wrapper)",
+        "lines": "4-4",
+        "snippet": "MFC |"
+      },
+      {
+        "functionName": "(umd-wrapper)",
+        "lines": "8-9",
+        "snippet": "e(\"./constants.js\")"
+      },
+      {
+        "functionName": "validateDiscountCode",
+        "lines": "76-84",
+        "snippet": "false, }; } return { valid: false, code: \"\", amount: 0, message: MESSAGES.DISCOUNT_INVALID,"
+      }
+    ]
+  },
+  "sidepanel/modules/cinema/calculator.js": {
+    "executableLines": 65,
+    "coveredLines": 62,
+    "lineCoveragePct": 95.38,
+    "uncoveredLines": [
+      {
+        "line": 120,
+        "code": "module.exports = CinemaCalculator;"
+      },
+      {
+        "line": 122,
+        "code": "MFC.CinemaCalculator = CinemaCalculator;"
+      },
+      {
+        "line": 123,
+        "code": "})(typeof globalThis !== \"undefined\" ? globalThis : window);"
+      }
+    ],
+    "uncoveredBranches": [
+      {
+        "functionName": "(umd-wrapper)",
+        "lines": "4-4",
+        "snippet": "MFC |"
+      },
+      {
+        "functionName": "(umd-wrapper)",
+        "lines": "8-9",
+        "snippet": "e(\"./constants.js\")"
+      }
+    ]
+  },
+  "sidepanel/modules/shipping/constants.js": {
+    "executableLines": 72,
+    "coveredLines": 69,
+    "lineCoveragePct": 95.83,
+    "uncoveredLines": [
+      {
+        "line": 88,
+        "code": "module.exports = ShippingConstants;"
+      },
+      {
+        "line": 90,
+        "code": "MFC.ShippingConstants = ShippingConstants;"
+      },
+      {
+        "line": 91,
+        "code": "})(typeof globalThis !== \"undefined\" ? globalThis : window);"
+      }
+    ],
+    "uncoveredBranches": []
+  },
+  "sidepanel/modules/shipping/validation.js": {
+    "executableLines": 80,
+    "coveredLines": 80,
+    "lineCoveragePct": 100,
+    "uncoveredLines": [],
+    "uncoveredBranches": [
+      {
+        "functionName": "(umd-wrapper)",
+        "lines": "4-4",
+        "snippet": "MFC |"
+      },
+      {
+        "functionName": "(umd-wrapper)",
+        "lines": "8-9",
+        "snippet": "e(\"./constants.js\")"
+      }
+    ]
+  },
+  "sidepanel/modules/shipping/calculator.js": {
+    "executableLines": 119,
+    "coveredLines": 112,
+    "lineCoveragePct": 94.12,
+    "uncoveredLines": [
+      {
+        "line": 190,
+        "code": "calculateCodFee,"
+      },
+      {
+        "line": 191,
+        "code": "calculateInsuranceFee,"
+      },
+      {
+        "line": 192,
+        "code": "calculateShippingTotal,"
+      },
+      {
+        "line": 195,
+        "code": "if (typeof module !== \"undefined\" && module.exports) {"
+      },
+      {
+        "line": 196,
+        "code": "module.exports = ShippingCalculator;"
+      },
+      {
+        "line": 198,
+        "code": "MFC.ShippingCalculator = ShippingCalculator;"
+      },
+      {
+        "line": 199,
+        "code": "})(typeof globalThis !== \"undefined\" ? globalThis : window);"
+      }
+    ],
+    "uncoveredBranches": [
+      {
+        "functionName": "(umd-wrapper)",
+        "lines": "4-4",
+        "snippet": "MFC |"
+      },
+      {
+        "functionName": "(umd-wrapper)",
+        "lines": "8-9",
+        "snippet": "e(\"./constants.js\")"
+      },
+      {
+        "functionName": "(umd-wrapper)",
+        "lines": "12-13",
+        "snippet": "ports ? require(\""
+      }
+    ]
+  }
+}

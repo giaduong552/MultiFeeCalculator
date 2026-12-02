@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Multi Fee Calculator - Bee Tools",
+  "version": "1.0.0",
+  "description": "Công cụ tính phí đa năng trên Chrome Side Panel: Thuê xe, Vé xem phim, Gửi xe và Vận chuyển.",
+  "permissions": ["sidePanel"],
+  "action": {
+    "default_title": "Mở Multi Fee Calculator - Bee Tools"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

@@ -1,0 +1,1671 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi Fee Calculator - Bee Tools</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <div id="app-container" class="mfc-app-container">
+      <!-- Header chung cố định (56px) -->
+      <header class="mfc-topbar">
+        <div class="mfc-topbar-left">
+          <img
+            src="../assets/icons/icon.svg"
+            alt="Multi Fee Calculator Logo"
+            class="mfc-logo-svg"
+          />
+          <div class="mfc-topbar-brand">
+            <h1 class="mfc-topbar-title">Multi Fee Calculator</h1>
+            <span class="mfc-brand-badge">Bee Tools</span>
+          </div>
+        </div>
+        <div class="mfc-topbar-right">
+          <button
+            type="button"
+            id="header-reset-btn"
+            data-testid="header-reset-btn"
+            class="mfc-icon-btn"
+            title="Đặt lại công cụ hiện tại"
+            aria-label="Đặt lại công cụ hiện tại"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Thanh chọn công cụ tính phí (Dropdown) -->
+      <section class="mfc-switcher-bar" aria-label="Chọn công cụ tính phí">
+        <label for="tool-selector" class="mfc-switcher-label">
+          CHỌN CÔNG CỤ TÍNH PHÍ
+        </label>
+        <div class="mfc-switcher-control">
+          <img
+            id="tool-selector-icon"
+            data-testid="tool-selector-icon"
+            src="../assets/icons/rental.svg"
+            alt=""
+            class="mfc-switcher-icon"
+          />
+          <select
+            id="tool-selector"
+            data-testid="tool-selector"
+            class="mfc-form-input mfc-switcher-select"
+          >
+            <option value="rental">Tính phí thuê xe</option>
+            <option value="cinema">Tính tiền vé xem phim</option>
+            <option value="parking">Tính phí gửi xe</option>
+            <option value="shipping">Tính phí vận chuyển</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Khu vực nội dung chính (chỉ hiển thị 1 module tại một thời điểm) -->
+      <main id="main-content" class="mfc-main-content mfc-scrollbar">
+        <div class="mfc-view-container">
+          <!-- =========================================================
+               MODULE 1: VEHICLE RENTAL FEE CALCULATOR (THUÊ XE)
+               ========================================================= -->
+          <div
+            id="module-rental"
+            data-testid="module-rental"
+            class="mfc-module-panel active"
+          >
+            <!-- Card 1: Thông tin thuê xe -->
+            <section class="mfc-card" data-testid="rental-card-info">
+              <div class="mfc-card-header">
+                <img
+                  src="../assets/icons/rental.svg"
+                  alt=""
+                  class="mfc-card-svg"
+                />
+                <div>
+                  <h2 class="mfc-card-title">THÔNG TIN THUÊ XE</h2>
+                  <p class="mfc-card-subtitle">
+                    Lựa chọn phương tiện &amp; thời gian thuê
+                  </p>
+                </div>
+              </div>
+
+              <div class="mfc-form-group">
+                <label for="rental-vehicle-select" class="mfc-form-label">
+                  Loại xe
+                </label>
+                <select
+                  id="rental-vehicle-select"
+                  data-testid="rental-vehicle-select"
+                  class="mfc-form-input"
+                >
+                  <option value="">-- Chọn loại xe --</option>
+                  <option value="manual_bike">Xe số (120.000đ/ngày)</option>
+                  <option value="scooter">Xe tay ga (180.000đ/ngày)</option>
+                  <option value="car_4">Ô tô 4 chỗ (700.000đ/ngày)</option>
+                  <option value="car_7">Ô tô 7 chỗ (1.000.000đ/ngày)</option>
+                </select>
+                <div
+                  id="rental-vehicle-error"
+                  data-testid="rental-vehicle-error"
+                  class="mfc-field-error"
+                  aria-live="polite"
+                ></div>
+              </div>
+
+              <div class="mfc-unit-price-box">
+                <span class="mfc-unit-price-label">Đơn giá thuê:</span>
+                <span
+                  id="rental-unit-price"
+                  data-testid="rental-unit-price"
+                  class="mfc-unit-price-value"
+                  >0đ/ngày</span
+                >
+              </div>
+
+              <div class="mfc-form-group mfc-mb-0">
+                <label for="rental-days-input" class="mfc-form-label">
+                  Số ngày thuê (1 - 30 ngày)
+                </label>
+                <input
+                  type="text"
+                  id="rental-days-input"
+                  data-testid="rental-days-input"
+                  class="mfc-form-input"
+                  placeholder="Nhập số ngày thuê (VD: 3)"
+                  inputmode="numeric"
+                  autocomplete="off"
+                />
+                <div
+                  id="rental-days-error"
+                  data-testid="rental-days-error"
+                  class="mfc-field-error"
+                  aria-live="polite"
+                ></div>
+              </div>
+            </section>
+
+            <!-- Card 2: Dịch vụ bổ sung (Thuê xe) -->
+            <section class="mfc-card" data-testid="rental-card-services">
+              <div class="mfc-card-header">
+                <div class="mfc-card-icon">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
+                    />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="mfc-card-title">DỊCH VỤ BỔ SUNG</h2>
+                  <p class="mfc-card-subtitle">
+                    Tùy chọn các dịch vụ phụ thu đi kèm
+                  </p>
+                </div>
+              </div>
+
+              <div class="mfc-service-list">
+                <label
+                  for="rental-service-insurance"
+                  id="rental-row-insurance"
+                  data-testid="rental-row-insurance"
+                  class="mfc-toggle-container"
+                >
+                  <div class="mfc-toggle-info">
+                    <span class="mfc-toggle-title">Bảo hiểm xe</span>
+                    <span class="mfc-toggle-desc">50.000đ/ngày</span>
+                  </div>
+                  <div class="mfc-toggle-control">
+                    <input
+                      type="checkbox"
+                      id="rental-service-insurance"
+                      data-testid="rental-service-insurance"
+                      class="mfc-toggle-input"
+                    />
+                    <span class="mfc-toggle-track">
+                      <span class="mfc-toggle-knob"></span>
+                    </span>
+                  </div>
+                </label>
+
+                <label
+                  for="rental-service-delivery"
+                  id="rental-row-delivery"
+                  data-testid="rental-row-delivery"
+                  class="mfc-toggle-container"
+                >
+                  <div class="mfc-toggle-info">
+                    <span class="mfc-toggle-title">Giao xe tận nơi</span>
+                    <span class="mfc-toggle-desc">100.000đ/lần thuê</span>
+                  </div>
+                  <div class="mfc-toggle-control">
+                    <input
+                      type="checkbox"
+                      id="rental-service-delivery"
+                      data-testid="rental-service-delivery"
+                      class="mfc-toggle-input"
+                    />
+                    <span class="mfc-toggle-track">
+                      <span class="mfc-toggle-knob"></span>
+                    </span>
+                  </div>
+                </label>
+
+                <label
+                  for="rental-service-driver"
+                  id="rental-row-driver"
+                  data-testid="rental-row-driver"
+                  class="mfc-toggle-container disabled"
+                >
+                  <div class="mfc-toggle-info">
+                    <span class="mfc-toggle-title">Thuê tài xế</span>
+                    <span class="mfc-toggle-desc">
+                      300.000đ/ngày (Chỉ áp dụng cho ô tô)
+                    </span>
+                  </div>
+                  <div class="mfc-toggle-control">
+                    <input
+                      type="checkbox"
+                      id="rental-service-driver"
+                      data-testid="rental-service-driver"
+                      class="mfc-toggle-input"
+                      disabled
+                    />
+                    <span class="mfc-toggle-track">
+                      <span class="mfc-toggle-knob"></span>
+                    </span>
+                  </div>
+                </label>
+              </div>
+            </section>
+
+            <!-- Card 3: Mã giảm giá (Thuê xe) -->
+            <section class="mfc-card" data-testid="rental-card-discount">
+              <div class="mfc-card-header">
+                <div class="mfc-card-icon mfc-card-icon-purple">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"
+                    />
+                    <line x1="7" y1="7" x2="7.01" y2="7" />
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="mfc-card-title">MÃ GIẢM GIÁ</h2>
+                  <p class="mfc-card-subtitle">
+                    Hỗ trợ mã SALE10, SALE20, FIXED100
+                  </p>
+                </div>
+              </div>
+
+              <div class="mfc-discount-row">
+                <input
+                  type="text"
+                  id="rental-discount-input"
+                  data-testid="rental-discount-input"
+                  class="mfc-form-input"
+                  placeholder="Nhập mã giảm giá"
+                  autocomplete="off"
+                />
+                <button
+                  type="button"
+                  id="rental-apply-discount-btn"
+                  data-testid="rental-apply-discount-btn"
+                  class="mfc-btn-primary mfc-btn-apply"
+                >
+                  ÁP DỤNG
+                </button>
+              </div>
+
+              <div
+                id="rental-discount-message"
+                data-testid="rental-discount-message"
+                class="mfc-status-banner"
+                style="display: none"
+                aria-live="polite"
+              ></div>
+            </section>
+
+            <!-- Action Buttons (Thuê xe) -->
+            <div class="mfc-action-group">
+              <button
+                type="button"
+                id="rental-calculate-btn"
+                data-testid="rental-calculate-btn"
+                class="mfc-btn-primary"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect width="16" height="20" x="4" y="2" rx="2" />
+                  <line x1="8" x2="16" y1="6" y2="6" />
+                  <line x1="16" x2="16" y1="14" y2="18" />
+                  <path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01" />
+                </svg>
+                <span>TÍNH PHÍ THUÊ XE</span>
+              </button>
+
+              <div class="mfc-btn-gradient-border">
+                <button
+                  type="button"
+                  id="rental-reset-btn"
+                  data-testid="rental-reset-btn"
+                  class="mfc-btn-gradient-border-inner"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                    <path d="M3 3v5h5" />
+                  </svg>
+                  <span class="mfc-btn-gradient-text">ĐẶT LẠI</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 4: Hóa đơn (Thuê xe) -->
+            <section class="mfc-card" data-testid="rental-card-invoice">
+              <div class="mfc-card-header">
+                <div class="mfc-card-icon">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="mfc-card-title">CHI TIẾT THANH TOÁN</h2>
+                  <p class="mfc-card-subtitle">Bảng kê chi tiết chi phí thuê xe</p>
+                </div>
+              </div>
+
+              <div
+                id="rental-invoice-empty"
+                data-testid="rental-invoice-empty"
+                class="mfc-invoice-empty"
+              >
+                <div class="mfc-invoice-empty-icon">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect width="16" height="20" x="4" y="2" rx="2" />
+                    <line x1="8" x2="16" y1="6" y2="6" />
+                    <line x1="16" x2="16" y1="14" y2="18" />
+                    <path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01" />
+                  </svg>
+                </div>
+                <p class="mfc-invoice-empty-text">
+                  Chọn loại xe, nhập số ngày thuê và nhấn<br />
+                  <strong>"TÍNH PHÍ THUÊ XE"</strong> để xem chi tiết hóa đơn.
+                </p>
+              </div>
+
+              <div
+                id="rental-invoice-content"
+                data-testid="rental-invoice-content"
+                class="mfc-invoice-content"
+                style="display: none"
+              >
+                <div class="mfc-invoice-heading">CHI TIẾT PHÍ THUÊ XE</div>
+                <div class="mfc-invoice-rows">
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Loại xe:</span>
+                    <span id="rental-inv-vehicle-name" data-testid="rental-inv-vehicle-name" class="mfc-invoice-val"></span>
+                  </div>
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Đơn giá:</span>
+                    <span id="rental-inv-unit-price" data-testid="rental-inv-unit-price" class="mfc-invoice-val"></span>
+                  </div>
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Số ngày thuê:</span>
+                    <span id="rental-inv-days" data-testid="rental-inv-days" class="mfc-invoice-val"></span>
+                  </div>
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Tiền thuê xe:</span>
+                    <span id="rental-inv-rental-fee" data-testid="rental-inv-rental-fee" class="mfc-invoice-val mfc-fw-600"></span>
+                  </div>
+
+                  <div class="mfc-invoice-divider"></div>
+
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Phí bảo hiểm:</span>
+                    <span id="rental-inv-insurance-fee" data-testid="rental-inv-insurance-fee" class="mfc-invoice-val"></span>
+                  </div>
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Phí giao xe:</span>
+                    <span id="rental-inv-delivery-fee" data-testid="rental-inv-delivery-fee" class="mfc-invoice-val"></span>
+                  </div>
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Phí tài xế:</span>
+                    <span id="rental-inv-driver-fee" data-testid="rental-inv-driver-fee" class="mfc-invoice-val"></span>
+                  </div>
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Tổng phụ phí:</span>
+                    <span id="rental-inv-total-extra-fee" data-testid="rental-inv-total-extra-fee" class="mfc-invoice-val mfc-fw-600"></span>
+                  </div>
+
+                  <div class="mfc-invoice-divider"></div>
+
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Mã giảm giá:</span>
+                    <span id="rental-inv-discount-code" data-testid="rental-inv-discount-code" class="mfc-invoice-val"></span>
+                  </div>
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Số tiền giảm:</span>
+                    <span id="rental-inv-discount-amount" data-testid="rental-inv-discount-amount" class="mfc-invoice-val mfc-discount-val"></span>
+                  </div>
+                </div>
+
+                <div class="mfc-invoice-total-box">
+                  <span class="mfc-invoice-total-label">TỔNG THANH TOÁN:</span>
+                  <span
+                    id="rental-total-payment"
+                    data-testid="rental-total-payment"
+                    class="mfc-invoice-total-value"
+                  ></span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- =========================================================
+               MODULE 2: CINEMA TICKET CALCULATOR (VÉ XEM PHIM)
+               ========================================================= -->
+          <div
+            id="module-cinema"
+            data-testid="module-cinema"
+            class="mfc-module-panel"
+          >
+            <!-- Card 1: Thông tin đặt vé -->
+            <section class="mfc-card" data-testid="cinema-card-info">
+              <div class="mfc-card-header">
+                <img
+                  src="../assets/icons/cinema.svg"
+                  alt=""
+                  class="mfc-card-svg"
+                />
+                <div>
+                  <h2 class="mfc-card-title">THÔNG TIN ĐẶT VÉ</h2>
+                  <p class="mfc-card-subtitle">Lựa chọn loại ghế &amp; số lượng vé</p>
+                </div>
+              </div>
+
+              <div class="mfc-form-group">
+                <label for="cinema-seat-select" class="mfc-form-label">
+                  Loại ghế
+                </label>
+                <select
+                  id="cinema-seat-select"
+                  data-testid="cinema-seat-select"
+                  class="mfc-form-input"
+                >
+                  <option value="">-- Chọn loại ghế --</option>
+                  <option value="seat_standard">Ghế tiêu chuẩn (80.000đ/vé)</option>
+                  <option value="seat_vip">Ghế VIP (100.000đ/vé)</option>
+                  <option value="seat_sweetbox">Ghế Sweetbox (180.000đ/vé)</option>
+                </select>
+                <div
+                  id="cinema-seat-error"
+                  data-testid="cinema-seat-error"
+                  class="mfc-field-error"
+                  aria-live="polite"
+                ></div>
+              </div>
+
+              <div class="mfc-unit-price-box">
+                <span class="mfc-unit-price-label">Đơn giá vé:</span>
+                <span
+                  id="cinema-unit-price"
+                  data-testid="cinema-unit-price"
+                  class="mfc-unit-price-value"
+                  >0đ/vé</span
+                >
+              </div>
+
+              <div class="mfc-form-group mfc-mb-0">
+                <label for="cinema-quantity-input" class="mfc-form-label">
+                  Số lượng vé (1 - 10 vé)
+                </label>
+                <input
+                  type="text"
+                  id="cinema-quantity-input"
+                  data-testid="cinema-quantity-input"
+                  class="mfc-form-input"
+                  placeholder="Nhập số lượng vé"
+                  value="1"
+                  inputmode="numeric"
+                  autocomplete="off"
+                />
+                <div
+                  id="cinema-quantity-error"
+                  data-testid="cinema-quantity-error"
+                  class="mfc-field-error"
+                  aria-live="polite"
+                ></div>
+              </div>
+            </section>
+
+            <!-- Card 2: Dịch vụ bổ sung (Vé xem phim) -->
+            <section class="mfc-card" data-testid="cinema-card-services">
+              <div class="mfc-card-header">
+                <div class="mfc-card-icon mfc-card-icon-purple">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="mfc-card-title">DỊCH VỤ BỔ SUNG</h2>
+                  <p class="mfc-card-subtitle">Tùy chọn trải nghiệm đi kèm</p>
+                </div>
+              </div>
+
+              <div class="mfc-service-list">
+                <label
+                  for="cinema-service-imax"
+                  id="cinema-row-imax"
+                  data-testid="cinema-row-imax"
+                  class="mfc-toggle-container"
+                >
+                  <div class="mfc-toggle-info">
+                    <span class="mfc-toggle-title">Suất chiếu 3D / IMAX</span>
+                    <span class="mfc-toggle-desc">40.000đ/vé</span>
+                  </div>
+                  <div class="mfc-toggle-control">
+                    <input
+                      type="checkbox"
+                      id="cinema-service-imax"
+                      data-testid="cinema-service-imax"
+                      class="mfc-toggle-input"
+                    />
+                    <span class="mfc-toggle-track">
+                      <span class="mfc-toggle-knob"></span>
+                    </span>
+                  </div>
+                </label>
+
+                <label
+                  for="cinema-service-combo"
+                  id="cinema-row-combo"
+                  data-testid="cinema-row-combo"
+                  class="mfc-toggle-container"
+                >
+                  <div class="mfc-toggle-info">
+                    <span class="mfc-toggle-title">Combo Bắp Nước Family</span>
+                    <span class="mfc-toggle-desc">70.000đ/lần đặt</span>
+                  </div>
+                  <div class="mfc-toggle-control">
+                    <input
+                      type="checkbox"
+                      id="cinema-service-combo"
+                      data-testid="cinema-service-combo"
+                      class="mfc-toggle-input"
+                    />
+                    <span class="mfc-toggle-track">
+                      <span class="mfc-toggle-knob"></span>
+                    </span>
+                  </div>
+                </label>
+
+                <label
+                  for="cinema-service-student"
+                  id="cinema-row-student"
+                  data-testid="cinema-row-student"
+                  class="mfc-toggle-container"
+                >
+                  <div class="mfc-toggle-info">
+                    <span class="mfc-toggle-title">Ưu đãi HSSV U22</span>
+                    <span class="mfc-toggle-desc">
+                      Giảm 20% (Chỉ áp dụng Ghế thường &amp; VIP)
+                    </span>
+                  </div>
+                  <div class="mfc-toggle-control">
+                    <input
+                      type="checkbox"
+                      id="cinema-service-student"
+                      data-testid="cinema-service-student"
+                      class="mfc-toggle-input"
+                    />
+                    <span class="mfc-toggle-track">
+                      <span class="mfc-toggle-knob"></span>
+                    </span>
+                  </div>
+                </label>
+              </div>
+            </section>
+
+            <!-- Card 3: Mã giảm giá (Vé xem phim) -->
+            <section class="mfc-card" data-testid="cinema-card-discount">
+              <div class="mfc-card-header">
+                <div class="mfc-card-icon mfc-card-icon-purple">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"
+                    />
+                    <line x1="7" y1="7" x2="7.01" y2="7" />
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="mfc-card-title">MÃ GIẢM GIÁ</h2>
+                  <p class="mfc-card-subtitle">
+                    Hỗ trợ mã CINE10, CINE20, FIXED50
+                  </p>
+                </div>
+              </div>
+
+              <div class="mfc-discount-row">
+                <input
+                  type="text"
+                  id="cinema-discount-input"
+                  data-testid="cinema-discount-input"
+                  class="mfc-form-input"
+                  placeholder="Nhập mã giảm giá"
+                  autocomplete="off"
+                />
+                <button
+                  type="button"
+                  id="cinema-apply-discount-btn"
+                  data-testid="cinema-apply-discount-btn"
+                  class="mfc-btn-primary mfc-btn-apply"
+                >
+                  ÁP DỤNG
+                </button>
+              </div>
+
+              <div
+                id="cinema-discount-message"
+                data-testid="cinema-discount-message"
+                class="mfc-status-banner"
+                style="display: none"
+                aria-live="polite"
+              ></div>
+            </section>
+
+            <!-- Action Buttons (Vé xem phim) -->
+            <div class="mfc-action-group">
+              <button
+                type="button"
+                id="cinema-calculate-btn"
+                data-testid="cinema-calculate-btn"
+                class="mfc-btn-primary"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect width="16" height="20" x="4" y="2" rx="2" />
+                  <line x1="8" x2="16" y1="6" y2="6" />
+                  <line x1="16" x2="16" y1="14" y2="18" />
+                  <path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01" />
+                </svg>
+                <span>TÍNH TIỀN VÉ</span>
+              </button>
+
+              <div class="mfc-btn-gradient-border">
+                <button
+                  type="button"
+                  id="cinema-reset-btn"
+                  data-testid="cinema-reset-btn"
+                  class="mfc-btn-gradient-border-inner"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                    <path d="M3 3v5h5" />
+                  </svg>
+                  <span class="mfc-btn-gradient-text">ĐẶT LẠI</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 4: Hóa đơn (Vé xem phim) -->
+            <section class="mfc-card" data-testid="cinema-card-invoice">
+              <div class="mfc-card-header">
+                <div class="mfc-card-icon">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="mfc-card-title">CHI TIẾT THANH TOÁN</h2>
+                  <p class="mfc-card-subtitle">
+                    Bảng kê chi tiết tiền vé &amp; dịch vụ
+                  </p>
+                </div>
+              </div>
+
+              <div
+                id="cinema-invoice-empty"
+                data-testid="cinema-invoice-empty"
+                class="mfc-invoice-empty"
+              >
+                <div class="mfc-invoice-empty-icon">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect width="16" height="20" x="4" y="2" rx="2" />
+                    <line x1="8" x2="16" y1="6" y2="6" />
+                    <line x1="16" x2="16" y1="14" y2="18" />
+                    <path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01" />
+                  </svg>
+                </div>
+                <p class="mfc-invoice-empty-text">
+                  Chọn loại ghế, nhập số lượng vé và nhấn<br />
+                  <strong>"TÍNH TIỀN VÉ"</strong> để xem chi tiết hóa đơn.
+                </p>
+              </div>
+
+              <div
+                id="cinema-invoice-content"
+                data-testid="cinema-invoice-content"
+                class="mfc-invoice-content"
+                style="display: none"
+              >
+                <div class="mfc-invoice-heading">CHI TIẾT TIỀN VÉ XEM PHIM</div>
+                <div class="mfc-invoice-rows">
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Loại ghế:</span>
+                    <span id="cinema-inv-seat-name" data-testid="cinema-inv-seat-name" class="mfc-invoice-val"></span>
+                  </div>
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Đơn giá:</span>
+                    <span id="cinema-inv-unit-price" data-testid="cinema-inv-unit-price" class="mfc-invoice-val"></span>
+                  </div>
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Số lượng:</span>
+                    <span id="cinema-inv-quantity" data-testid="cinema-inv-quantity" class="mfc-invoice-val"></span>
+                  </div>
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Tiền vé gốc:</span>
+                    <span id="cinema-inv-base-total" data-testid="cinema-inv-base-total" class="mfc-invoice-val mfc-fw-600"></span>
+                  </div>
+
+                  <div class="mfc-invoice-divider"></div>
+
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Phụ thu IMAX:</span>
+                    <span id="cinema-inv-fee-imax" data-testid="cinema-inv-fee-imax" class="mfc-invoice-val"></span>
+                  </div>
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Combo bắp nước:</span>
+                    <span id="cinema-inv-fee-combo" data-testid="cinema-inv-fee-combo" class="mfc-invoice-val"></span>
+                  </div>
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Giảm giá HSSV U22:</span>
+                    <span id="cinema-inv-discount-student" data-testid="cinema-inv-discount-student" class="mfc-invoice-val mfc-discount-val"></span>
+                  </div>
+
+                  <div class="mfc-invoice-divider"></div>
+
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Mã giảm giá:</span>
+                    <span id="cinema-inv-discount-code" data-testid="cinema-inv-discount-code" class="mfc-invoice-val"></span>
+                  </div>
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Tiền voucher giảm:</span>
+                    <span id="cinema-inv-discount-amount" data-testid="cinema-inv-discount-amount" class="mfc-invoice-val mfc-discount-val"></span>
+                  </div>
+                </div>
+
+                <div class="mfc-invoice-total-box">
+                  <span class="mfc-invoice-total-label">TỔNG THANH TOÁN:</span>
+                  <span
+                    id="cinema-total-payment"
+                    data-testid="cinema-total-payment"
+                    class="mfc-invoice-total-value"
+                  ></span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- =========================================================
+               MODULE 3: PARKING FEE CALCULATOR (GỬI XE)
+               ========================================================= -->
+          <div
+            id="module-parking"
+            data-testid="module-parking"
+            class="mfc-module-panel"
+          >
+            <!-- Card 1: Thông tin gửi xe -->
+            <section class="mfc-card" data-testid="parking-card-info">
+              <div class="mfc-card-header">
+                <img
+                  src="../assets/icons/parking.svg"
+                  alt=""
+                  class="mfc-card-svg"
+                />
+                <div>
+                  <h2 class="mfc-card-title">THÔNG TIN GỬI XE</h2>
+                  <p class="mfc-card-subtitle">
+                    Chọn phương tiện &amp; thời gian vào / ra bãi
+                  </p>
+                </div>
+              </div>
+
+              <div class="mfc-form-group">
+                <label for="parking-vehicle-select" class="mfc-form-label">
+                  Loại phương tiện
+                </label>
+                <select
+                  id="parking-vehicle-select"
+                  data-testid="parking-vehicle-select"
+                  class="mfc-form-input"
+                >
+                  <option value="">-- Chọn loại phương tiện --</option>
+                  <option value="motorbike">Xe máy (5.000đ/giờ)</option>
+                  <option value="car_4">Ô tô 4 chỗ (20.000đ/giờ)</option>
+                  <option value="car_7">Ô tô 7 chỗ (30.000đ/giờ)</option>
+                </select>
+                <div
+                  id="parking-vehicle-error"
+                  data-testid="parking-vehicle-error"
+                  class="mfc-field-error"
+                  aria-live="polite"
+                ></div>
+              </div>
+
+              <div class="mfc-unit-price-box">
+                <span class="mfc-unit-price-label">Đơn giá gửi theo giờ:</span>
+                <span
+                  id="parking-unit-price"
+                  data-testid="parking-unit-price"
+                  class="mfc-unit-price-value"
+                  >0đ/giờ</span
+                >
+              </div>
+
+              <div class="mfc-form-grid-2">
+                <div class="mfc-form-group">
+                  <label for="parking-checkin-date" class="mfc-form-label">
+                    Ngày gửi xe
+                  </label>
+                  <input
+                    type="date"
+                    id="parking-checkin-date"
+                    data-testid="parking-checkin-date"
+                    class="mfc-form-input"
+                  />
+                </div>
+                <div class="mfc-form-group">
+                  <label for="parking-checkin-time" class="mfc-form-label">
+                    Giờ vào
+                  </label>
+                  <input
+                    type="time"
+                    id="parking-checkin-time"
+                    data-testid="parking-checkin-time"
+                    class="mfc-form-input"
+                  />
+                </div>
+              </div>
+
+              <div class="mfc-form-grid-2">
+                <div class="mfc-form-group mfc-mb-0">
+                  <label for="parking-checkout-date" class="mfc-form-label">
+                    Ngày lấy xe
+                  </label>
+                  <input
+                    type="date"
+                    id="parking-checkout-date"
+                    data-testid="parking-checkout-date"
+                    class="mfc-form-input"
+                  />
+                </div>
+                <div class="mfc-form-group mfc-mb-0">
+                  <label for="parking-checkout-time" class="mfc-form-label">
+                    Giờ ra
+                  </label>
+                  <input
+                    type="time"
+                    id="parking-checkout-time"
+                    data-testid="parking-checkout-time"
+                    class="mfc-form-input"
+                  />
+                </div>
+              </div>
+
+              <div
+                id="parking-time-error"
+                data-testid="parking-time-error"
+                class="mfc-field-error"
+                aria-live="polite"
+              ></div>
+            </section>
+
+            <!-- Card 2: Tùy chọn bổ sung (Gửi xe) -->
+            <section class="mfc-card" data-testid="parking-card-services">
+              <div class="mfc-card-header">
+                <div class="mfc-card-icon mfc-card-icon-purple">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="mfc-card-title">TÙY CHỌN &amp; QUY ĐỊNH PHÍ</h2>
+                  <p class="mfc-card-subtitle">
+                    Tự động tính phí qua đêm &amp; quá giờ (&gt; 8 giờ)
+                  </p>
+                </div>
+              </div>
+
+              <div class="mfc-service-list">
+                <label
+                  for="parking-service-covered"
+                  id="parking-row-covered"
+                  data-testid="parking-row-covered"
+                  class="mfc-toggle-container"
+                >
+                  <div class="mfc-toggle-info">
+                    <span class="mfc-toggle-title">Khu vực có mái che</span>
+                    <span class="mfc-toggle-desc">Phụ thu 10.000đ/lượt gửi</span>
+                  </div>
+                  <div class="mfc-toggle-control">
+                    <input
+                      type="checkbox"
+                      id="parking-service-covered"
+                      data-testid="parking-service-covered"
+                      class="mfc-toggle-input"
+                    />
+                    <span class="mfc-toggle-track">
+                      <span class="mfc-toggle-knob"></span>
+                    </span>
+                  </div>
+                </label>
+
+                <label
+                  for="parking-service-monthly"
+                  id="parking-row-monthly"
+                  data-testid="parking-row-monthly"
+                  class="mfc-toggle-container"
+                >
+                  <div class="mfc-toggle-info">
+                    <span class="mfc-toggle-title">Khách hàng vé tháng</span>
+                    <span class="mfc-toggle-desc">
+                      Giảm 50% tổng phí gửi xe
+                    </span>
+                  </div>
+                  <div class="mfc-toggle-control">
+                    <input
+                      type="checkbox"
+                      id="parking-service-monthly"
+                      data-testid="parking-service-monthly"
+                      class="mfc-toggle-input"
+                    />
+                    <span class="mfc-toggle-track">
+                      <span class="mfc-toggle-knob"></span>
+                    </span>
+                  </div>
+                </label>
+              </div>
+            </section>
+
+            <!-- Action Buttons (Gửi xe) -->
+            <div class="mfc-action-group">
+              <button
+                type="button"
+                id="parking-calculate-btn"
+                data-testid="parking-calculate-btn"
+                class="mfc-btn-primary"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect width="16" height="20" x="4" y="2" rx="2" />
+                  <line x1="8" x2="16" y1="6" y2="6" />
+                  <line x1="16" x2="16" y1="14" y2="18" />
+                  <path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01" />
+                </svg>
+                <span>TÍNH PHÍ GỬI XE</span>
+              </button>
+
+              <div class="mfc-btn-gradient-border">
+                <button
+                  type="button"
+                  id="parking-reset-btn"
+                  data-testid="parking-reset-btn"
+                  class="mfc-btn-gradient-border-inner"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                    <path d="M3 3v5h5" />
+                  </svg>
+                  <span class="mfc-btn-gradient-text">ĐẶT LẠI</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 3: Hóa đơn (Gửi xe) -->
+            <section class="mfc-card" data-testid="parking-card-invoice">
+              <div class="mfc-card-header">
+                <div class="mfc-card-icon">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="mfc-card-title">CHI TIẾT THANH TOÁN</h2>
+                  <p class="mfc-card-subtitle">Bảng kê chi tiết phí gửi xe</p>
+                </div>
+              </div>
+
+              <div
+                id="parking-invoice-empty"
+                data-testid="parking-invoice-empty"
+                class="mfc-invoice-empty"
+              >
+                <div class="mfc-invoice-empty-icon">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect width="16" height="20" x="4" y="2" rx="2" />
+                    <line x1="8" x2="16" y1="6" y2="6" />
+                    <line x1="16" x2="16" y1="14" y2="18" />
+                    <path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01" />
+                  </svg>
+                </div>
+                <p class="mfc-invoice-empty-text">
+                  Chọn loại xe, nhập thời gian gửi &amp; lấy xe, sau đó nhấn<br />
+                  <strong>"TÍNH PHÍ GỬI XE"</strong> để xem chi tiết hóa đơn.
+                </p>
+              </div>
+
+              <div
+                id="parking-invoice-content"
+                data-testid="parking-invoice-content"
+                class="mfc-invoice-content"
+                style="display: none"
+              >
+                <div class="mfc-invoice-heading">CHI TIẾT PHÍ GỬI XE</div>
+                <div class="mfc-invoice-rows">
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Loại phương tiện:</span>
+                    <span id="parking-inv-vehicle-name" data-testid="parking-inv-vehicle-name" class="mfc-invoice-val"></span>
+                  </div>
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Đơn giá giờ:</span>
+                    <span id="parking-inv-unit-price" data-testid="parking-inv-unit-price" class="mfc-invoice-val"></span>
+                  </div>
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Tổng thời gian gửi:</span>
+                    <span id="parking-inv-duration" data-testid="parking-inv-duration" class="mfc-invoice-val mfc-fw-600"></span>
+                  </div>
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Số giờ tính phí:</span>
+                    <span id="parking-inv-billed-hours" data-testid="parking-inv-billed-hours" class="mfc-invoice-val"></span>
+                  </div>
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Phí gửi cơ bản:</span>
+                    <span id="parking-inv-base-fee" data-testid="parking-inv-base-fee" class="mfc-invoice-val mfc-fw-600"></span>
+                  </div>
+
+                  <div class="mfc-invoice-divider"></div>
+
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Phí gửi qua đêm:</span>
+                    <span id="parking-inv-overnight-fee" data-testid="parking-inv-overnight-fee" class="mfc-invoice-val"></span>
+                  </div>
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Phụ phí quá giờ (&gt; 8h):</span>
+                    <span id="parking-inv-overtime-fee" data-testid="parking-inv-overtime-fee" class="mfc-invoice-val"></span>
+                  </div>
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Phí bãi có mái che:</span>
+                    <span id="parking-inv-covered-fee" data-testid="parking-inv-covered-fee" class="mfc-invoice-val"></span>
+                  </div>
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Ưu đãi vé tháng:</span>
+                    <span id="parking-inv-monthly-discount" data-testid="parking-inv-monthly-discount" class="mfc-invoice-val mfc-discount-val"></span>
+                  </div>
+                </div>
+
+                <div class="mfc-invoice-total-box">
+                  <span class="mfc-invoice-total-label">TỔNG THANH TOÁN:</span>
+                  <span
+                    id="parking-total-payment"
+                    data-testid="parking-total-payment"
+                    class="mfc-invoice-total-value"
+                  ></span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- =========================================================
+               MODULE 4: SHIPPING FEE CALCULATOR (VẬN CHUYỂN)
+               ========================================================= -->
+          <div
+            id="module-shipping"
+            data-testid="module-shipping"
+            class="mfc-module-panel"
+          >
+            <!-- Card 1: Thông tin đơn hàng -->
+            <section class="mfc-card" data-testid="shipping-card-info">
+              <div class="mfc-card-header">
+                <img
+                  src="../assets/icons/shipping.svg"
+                  alt=""
+                  class="mfc-card-svg"
+                />
+                <div>
+                  <h2 class="mfc-card-title">THÔNG TIN ĐƠN HÀNG</h2>
+                  <p class="mfc-card-subtitle">
+                    Chọn dịch vụ, khu vực, khối lượng &amp; khoảng cách
+                  </p>
+                </div>
+              </div>
+
+              <div class="mfc-form-group">
+                <label for="shipping-service-select" class="mfc-form-label">
+                  Loại dịch vụ vận chuyển
+                </label>
+                <select
+                  id="shipping-service-select"
+                  data-testid="shipping-service-select"
+                  class="mfc-form-input"
+                >
+                  <option value="">-- Chọn loại dịch vụ --</option>
+                  <option value="standard">Tiêu chuẩn (20.000đ)</option>
+                  <option value="fast">Nhanh (35.000đ)</option>
+                  <option value="express">Hỏa tốc (50.000đ)</option>
+                </select>
+                <div
+                  id="shipping-service-error"
+                  data-testid="shipping-service-error"
+                  class="mfc-field-error"
+                  aria-live="polite"
+                ></div>
+              </div>
+
+              <div class="mfc-unit-price-box">
+                <span class="mfc-unit-price-label">Phí dịch vụ cơ bản:</span>
+                <span
+                  id="shipping-base-price"
+                  data-testid="shipping-base-price"
+                  class="mfc-unit-price-value"
+                  >0đ</span
+                >
+              </div>
+
+              <div class="mfc-form-group">
+                <label for="shipping-zone-select" class="mfc-form-label">
+                  Khu vực gửi hàng
+                </label>
+                <select
+                  id="shipping-zone-select"
+                  data-testid="shipping-zone-select"
+                  class="mfc-form-input"
+                >
+                  <option value="">-- Chọn khu vực --</option>
+                  <option value="inner_city">Nội thành (+0đ)</option>
+                  <option value="suburban">Ngoại thành (+15.000đ)</option>
+                  <option value="inter_province">Liên tỉnh (+30.000đ)</option>
+                </select>
+                <div
+                  id="shipping-zone-error"
+                  data-testid="shipping-zone-error"
+                  class="mfc-field-error"
+                  aria-live="polite"
+                ></div>
+              </div>
+
+              <div class="mfc-form-grid-2">
+                <div class="mfc-form-group mfc-mb-0">
+                  <label for="shipping-weight-input" class="mfc-form-label">
+                    Khối lượng (kg)
+                  </label>
+                  <input
+                    type="text"
+                    id="shipping-weight-input"
+                    data-testid="shipping-weight-input"
+                    class="mfc-form-input"
+                    placeholder="VD: 2.5 (Miễn ≤ 2kg)"
+                    inputmode="decimal"
+                    autocomplete="off"
+                  />
+                  <div
+                    id="shipping-weight-error"
+                    data-testid="shipping-weight-error"
+                    class="mfc-field-error"
+                    aria-live="polite"
+                  ></div>
+                </div>
+
+                <div class="mfc-form-group mfc-mb-0">
+                  <label for="shipping-distance-input" class="mfc-form-label">
+                    Khoảng cách (km)
+                  </label>
+                  <input
+                    type="text"
+                    id="shipping-distance-input"
+                    data-testid="shipping-distance-input"
+                    class="mfc-form-input"
+                    placeholder="VD: 12 (Miễn ≤ 10km)"
+                    inputmode="decimal"
+                    autocomplete="off"
+                  />
+                  <div
+                    id="shipping-distance-error"
+                    data-testid="shipping-distance-error"
+                    class="mfc-field-error"
+                    aria-live="polite"
+                  ></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Card 2: Dịch vụ bổ sung (Vận chuyển) -->
+            <section class="mfc-card" data-testid="shipping-card-services">
+              <div class="mfc-card-header">
+                <div class="mfc-card-icon mfc-card-icon-purple">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="mfc-card-title">DỊCH VỤ BỔ SUNG</h2>
+                  <p class="mfc-card-subtitle">
+                    Vượt 2kg phụ thu 5.000đ/kg; vượt 10km phụ thu 2.000đ/km
+                  </p>
+                </div>
+              </div>
+
+              <div class="mfc-service-list">
+                <label
+                  for="shipping-service-door"
+                  id="shipping-row-door"
+                  data-testid="shipping-row-door"
+                  class="mfc-toggle-container"
+                >
+                  <div class="mfc-toggle-info">
+                    <span class="mfc-toggle-title">Giao hàng tận nơi</span>
+                    <span class="mfc-toggle-desc">15.000đ/đơn</span>
+                  </div>
+                  <div class="mfc-toggle-control">
+                    <input
+                      type="checkbox"
+                      id="shipping-service-door"
+                      data-testid="shipping-service-door"
+                      class="mfc-toggle-input"
+                    />
+                    <span class="mfc-toggle-track">
+                      <span class="mfc-toggle-knob"></span>
+                    </span>
+                  </div>
+                </label>
+
+                <label
+                  for="shipping-service-cod"
+                  id="shipping-row-cod"
+                  data-testid="shipping-row-cod"
+                  class="mfc-toggle-container"
+                >
+                  <div class="mfc-toggle-info">
+                    <span class="mfc-toggle-title">Thu hộ COD</span>
+                    <span class="mfc-toggle-desc">15.000đ/đơn</span>
+                  </div>
+                  <div class="mfc-toggle-control">
+                    <input
+                      type="checkbox"
+                      id="shipping-service-cod"
+                      data-testid="shipping-service-cod"
+                      class="mfc-toggle-input"
+                    />
+                    <span class="mfc-toggle-track">
+                      <span class="mfc-toggle-knob"></span>
+                    </span>
+                  </div>
+                </label>
+
+                <label
+                  for="shipping-service-insurance"
+                  id="shipping-row-insurance"
+                  data-testid="shipping-row-insurance"
+                  class="mfc-toggle-container"
+                >
+                  <div class="mfc-toggle-info">
+                    <span class="mfc-toggle-title">Bảo hiểm hàng hóa</span>
+                    <span class="mfc-toggle-desc">25.000đ/đơn</span>
+                  </div>
+                  <div class="mfc-toggle-control">
+                    <input
+                      type="checkbox"
+                      id="shipping-service-insurance"
+                      data-testid="shipping-service-insurance"
+                      class="mfc-toggle-input"
+                    />
+                    <span class="mfc-toggle-track">
+                      <span class="mfc-toggle-knob"></span>
+                    </span>
+                  </div>
+                </label>
+              </div>
+            </section>
+
+            <!-- Action Buttons (Vận chuyển) -->
+            <div class="mfc-action-group">
+              <button
+                type="button"
+                id="shipping-calculate-btn"
+                data-testid="shipping-calculate-btn"
+                class="mfc-btn-primary"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect width="16" height="20" x="4" y="2" rx="2" />
+                  <line x1="8" x2="16" y1="6" y2="6" />
+                  <line x1="16" x2="16" y1="14" y2="18" />
+                  <path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01" />
+                </svg>
+                <span>TÍNH PHÍ VẬN CHUYỂN</span>
+              </button>
+
+              <div class="mfc-btn-gradient-border">
+                <button
+                  type="button"
+                  id="shipping-reset-btn"
+                  data-testid="shipping-reset-btn"
+                  class="mfc-btn-gradient-border-inner"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                    <path d="M3 3v5h5" />
+                  </svg>
+                  <span class="mfc-btn-gradient-text">ĐẶT LẠI</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 3: Hóa đơn (Vận chuyển) -->
+            <section class="mfc-card" data-testid="shipping-card-invoice">
+              <div class="mfc-card-header">
+                <div class="mfc-card-icon">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="mfc-card-title">CHI TIẾT THANH TOÁN</h2>
+                  <p class="mfc-card-subtitle">
+                    Bảng kê chi tiết cước phí vận chuyển
+                  </p>
+                </div>
+              </div>
+
+              <div
+                id="shipping-invoice-empty"
+                data-testid="shipping-invoice-empty"
+                class="mfc-invoice-empty"
+              >
+                <div class="mfc-invoice-empty-icon">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect width="16" height="20" x="4" y="2" rx="2" />
+                    <line x1="8" x2="16" y1="6" y2="6" />
+                    <line x1="16" x2="16" y1="14" y2="18" />
+                    <path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01" />
+                  </svg>
+                </div>
+                <p class="mfc-invoice-empty-text">
+                  Chọn dịch vụ, khu vực, nhập khối lượng và nhấn<br />
+                  <strong>"TÍNH PHÍ VẬN CHUYỂN"</strong> để xem chi tiết hóa đơn.
+                </p>
+              </div>
+
+              <div
+                id="shipping-invoice-content"
+                data-testid="shipping-invoice-content"
+                class="mfc-invoice-content"
+                style="display: none"
+              >
+                <div class="mfc-invoice-heading">CHI TIẾT PHÍ VẬN CHUYỂN</div>
+                <div class="mfc-invoice-rows">
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Loại dịch vụ:</span>
+                    <span id="shipping-inv-service-name" data-testid="shipping-inv-service-name" class="mfc-invoice-val"></span>
+                  </div>
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Khu vực:</span>
+                    <span id="shipping-inv-zone-name" data-testid="shipping-inv-zone-name" class="mfc-invoice-val"></span>
+                  </div>
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Khối lượng:</span>
+                    <span id="shipping-inv-weight" data-testid="shipping-inv-weight" class="mfc-invoice-val"></span>
+                  </div>
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Khoảng cách:</span>
+                    <span id="shipping-inv-distance" data-testid="shipping-inv-distance" class="mfc-invoice-val"></span>
+                  </div>
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Phí cơ bản:</span>
+                    <span id="shipping-inv-base-fee" data-testid="shipping-inv-base-fee" class="mfc-invoice-val mfc-fw-600"></span>
+                  </div>
+
+                  <div class="mfc-invoice-divider"></div>
+
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Phụ phí khối lượng:</span>
+                    <span id="shipping-inv-weight-fee" data-testid="shipping-inv-weight-fee" class="mfc-invoice-val"></span>
+                  </div>
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Phụ phí khu vực:</span>
+                    <span id="shipping-inv-zone-fee" data-testid="shipping-inv-zone-fee" class="mfc-invoice-val"></span>
+                  </div>
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Phụ phí khoảng cách:</span>
+                    <span id="shipping-inv-distance-fee" data-testid="shipping-inv-distance-fee" class="mfc-invoice-val"></span>
+                  </div>
+
+                  <div class="mfc-invoice-divider"></div>
+
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Giao hàng tận nơi:</span>
+                    <span id="shipping-inv-door-fee" data-testid="shipping-inv-door-fee" class="mfc-invoice-val"></span>
+                  </div>
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Phí thu hộ COD:</span>
+                    <span id="shipping-inv-cod-fee" data-testid="shipping-inv-cod-fee" class="mfc-invoice-val"></span>
+                  </div>
+                  <div class="mfc-invoice-row">
+                    <span class="mfc-invoice-label">Bảo hiểm hàng hóa:</span>
+                    <span id="shipping-inv-insurance-fee" data-testid="shipping-inv-insurance-fee" class="mfc-invoice-val"></span>
+                  </div>
+                </div>
+
+                <div class="mfc-invoice-total-box">
+                  <span class="mfc-invoice-total-label">TỔNG PHÍ VẬN CHUYỂN:</span>
+                  <span
+                    id="shipping-total-payment"
+                    data-testid="shipping-total-payment"
+                    class="mfc-invoice-total-value"
+                  ></span>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Module 1: Vehicle Rental -->
+    <script src="modules/rental/constants.js"></script>
+    <script src="modules/rental/validation.js"></script>
+    <script src="modules/rental/discount.js"></script>
+    <script src="modules/rental/calculator.js"></script>
+    <script src="modules/rental/rental.js"></script>
+
+    <!-- Module 2: Cinema Ticket -->
+    <script src="modules/cinema/constants.js"></script>
+    <script src="modules/cinema/validation.js"></script>
+    <script src="modules/cinema/discount.js"></script>
+    <script src="modules/cinema/calculator.js"></script>
+    <script src="modules/cinema/cinema.js"></script>
+
+    <!-- Module 3: Parking Fee -->
+    <script src="modules/parking/constants.js"></script>
+    <script src="modules/parking/validation.js"></script>
+    <script src="modules/parking/calculator.js"></script>
+    <script src="modules/parking/parking.js"></script>
+
+    <!-- Module 4: Shipping Fee -->
+    <script src="modules/shipping/constants.js"></script>
+    <script src="modules/shipping/validation.js"></script>
+    <script src="modules/shipping/calculator.js"></script>
+    <script src="modules/shipping/shipping.js"></script>
+
+    <!-- Side Panel Controller -->
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

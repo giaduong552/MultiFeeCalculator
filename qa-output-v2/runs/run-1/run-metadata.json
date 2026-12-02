@@ -1,0 +1,12 @@
+﻿{
+    "run":  1,
+    "command":  "npx playwright test -c qa-output/playwright.qa.config.js",
+    "note":  "Verified equivalent source \u0026 test SHA-256 from initial complete run",
+    "exitCode":  1,
+    "fileOrder":  [
+                      "tests/cinema.blackbox.spec.js",
+                      "tests/cinema.whitebox.spec.js",
+                      "tests/shipping.blackbox.spec.js",
+                      "tests/shipping.whitebox.spec.js"
+                  ]
+}
